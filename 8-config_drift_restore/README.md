@@ -15,7 +15,7 @@ In this exercise we will compare and restore our changes made since Exercise-1, 
 ### Step 1 - Create another backup
 Return to Exercise 1 and rerun the `Network-Backups-Git` job template. The survey will prompt for optionally naming your branch or inserts default branch naming when ignored. For this exercise, when prompted, name your backup branch `final_config`
 
-### Step 2 - Launch the Network-Intended Job-template
+### Step 2 - Launch the Network-Intent Job-template
 Upon launching the job-template the self service survey will prompt for information.
 
 ![survey](../images/survey1.png)
