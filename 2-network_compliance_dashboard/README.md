@@ -68,7 +68,7 @@ Open a tab from your own browser and paste the url from the previous step. You w
          
  The vars/main.yml file includes the `desired_ios_version` and other variables used for the `jinja2` configuration.
 - The file is located here: `network_compliance_dashboard/roles/build_report_container/vars/main.yml`
-
+* Please Note these initial variables cause the router to be non-compliant
  ~~~
 desired_ios_version: "17.03.06"
 desired_eos_version: "4.27.1F-cloud"
@@ -107,11 +107,11 @@ that are included:
 ~~~
 
 ### Step 5 - Change the Variables
-The variables for the desired configs can be changed by running the solution. The solution changes the network_report.yml playbook to the a file with updated variables. In order to do this, return to the Network-Compliance-Dashboard job-template and edit the playbook field. It's easier to navigate, if you backspace in the playbook rearch field . See below..
+The variables for the desired configs can be changed by running the solution. The solution changes the network_report.yml playbook to the a file with updated variables. In order to do this, return to the Network-Compliance-Dashboard job-template and edit the playbook field. It's easier to navigate, if you backspace in the playbook search field . See below..
 
 ![solution](../images/dashsolution.png)
 
-In the solution, the variables are defined with the correct values.
+In the solution, the variables are defined again but with the correct values. This configuration will remove the items marked in red.
 
 ~~~
 desired_ios_version: "17.14.01a"
