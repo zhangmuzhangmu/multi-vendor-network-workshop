@@ -142,7 +142,7 @@ sw port-security mac-address sticky
 end
 ~~~
 
-3. Launch the "Network-Brownfield-Config-Ports" job template 
+3. Launch the "Network-Brownfield-Check-Ports" job template 
 Observe how the ansible_facts with network resource modules can gather the configurations and selectattr filters can match on specific keys. 
 
 #### Output
