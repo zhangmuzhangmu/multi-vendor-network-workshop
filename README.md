@@ -53,7 +53,7 @@ For the below demos ensure you are always using files from /home/student/network
 
 ## Table of Contents
 
-- [Exercise 1 - Setting up the Gitea Repo and VSCode](#exercise-1---seting-up-the-gitea-repo-and-vscode)
+- [Exercise 0 - Setting up the Gitea Repo and VSCode](#exercise-0---seting-up-the-gitea-repo-and-vscode)
   - [Table of Contents](#table-of-contents)
   - [Objective](#objective)
   - [Diagram](#diagram)
