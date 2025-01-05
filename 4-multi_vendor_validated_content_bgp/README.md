@@ -1,6 +1,8 @@
 ## Return to Menu
  - [Menu of Exercises](../README.md)
 
+# Exercise-4 Automated Troubleshooting + Using Validated Content
+
 # Summary of steps
 1. Run the Network-Troubleshooting job-template and fix rtr2
 2. Run the Network-Validated-Persist job-template
