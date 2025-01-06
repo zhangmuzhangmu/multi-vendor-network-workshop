@@ -1,3 +1,28 @@
+---
+- name: Setup 2.5 Controller as Code
+  hosts: localhost
+  connection: local
+  vars:
+    user: "{{ username }}"
+
+  environment:
+    CONTROLLER_HOST: "ansible-1"
+    CONTROLLER_USERNAME: "admin"
+    CONTROLLER_PASSWORD: "{{ password }}"
+    CONTROLLER_VERIFY_SSL: false
+
+  tasks:
+    - name: Create a new token using controller username/password
+      ansible.controller.token:
+        description: "Creating token to test controller jobs"
+        scope: "write"
+        state: present
+      register: new_token
+
+    - name: print token
+      ansible.builtin.debug:
+        msg: "{{ new_token.ansible_facts.controller_token.token}}"
+
 - name: Playbook to configure ansible controller
   hosts: localhost
   connection: local
@@ -9,6 +34,7 @@
     CONTROLLER_USERNAME: "admin"
     CONTROLLER_PASSWORD: "{{ password }}"
     CONTROLLER_VERIFY_SSL: false
+    CONTROLLER_OAUTHTOKEN: "{{ new_token.ansible_facts.controller_token.token }}"
 
   tasks:
     - name: Create projects
