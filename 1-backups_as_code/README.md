@@ -108,32 +108,34 @@ rtr3                       : ok=8    changed=1    unreachable=0    failed=0    s
 rtr4                       : ok=8    changed=1    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
 ```
 ### Step 2 - Review Branches
-Note, the following steps provide the gitea gui/web.
-Simply open a tab and paste in your lab url and modify it to append `/gitea`
-#### For example:
-```
-https://student1.hjjzl.example.opentlc.com/gitea
-user= gitea
-password = gitea
-repo= https://student1.hjjzl.example.opentlc.com/gitea/gitea/network-demos-repo
-```  
-The above would require you to use your `assigned` student number and lab number not `student1.hjjzl`
+Note, the following steps provide the git CLI steps
 
-![Gitea](../images/gitea_login.png)
+#### Git CLI
+1. In VSCode terminal
+~~~
+$ git branch -r
+~~~
 
-- Navigate to your branch and find the network_backup_files folder. From here you can review the backups for the router configuration files.
+example output:
+~~~
+[student@ansible-1 network-demos-repo]$ git branch -r
+  origin/initial_config-2024-01-29T173838.717897+0000
+  origin/master
+~~~
 
-![Gitea Branch](../images/gitea_branch.png)
-
-- Review the network_backup_files folder and backup files
-
-![Backup Branch](../images/backup_branch.png)
-
-- rtr1.txt
+### Checkout branch in vscode terminal
+~~~
+[student@ansible-1 network-demos-repo]$ git checkout initial_config-2024-01-29T173838.717897
+Switched to a new branch 'initial_config-2024-01-29T173838.717897'
+~~~
+### List the network_backup_files to the branch
+~~~
+[student@ansible-1 network-demos-repo]$ ls network_backup_files/
+rtr1.txt  rtr2.txt  rtr3.txt  rtr4.txt
 ~~~
 ### Cat a config file to review
-~~~ 
 ~~~
+[student@ansible-1 network-demos-repo]$ cat network_backup_files/rtr1.txt 
 Building configuration...
 
 Current configuration : 7798 bytes
@@ -145,6 +147,12 @@ service timestamps debug datetime msec
 service timestamps log datetime msec
 ~~~
 Truncated
+
+### Checkout master branch
+It's important to return to the master branch !!!!!!!
+~~~
+$ git checkout master
+~~~
 
 ## Caution
 Do not delete your initial_config branch! We will use this branch again in a later exercise for Config Drift Checks and Restorals. 
