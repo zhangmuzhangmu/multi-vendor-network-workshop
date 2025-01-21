@@ -81,6 +81,12 @@
         image: registry.gitlab.com/redhatautomation/validated-network-ee:latest
         pull: missing
 
+    - name: Create Execution Environments
+      ansible.controller.execution_environment:
+        name: "EE Validated 25"
+        image: registry.gitlab.com/redhatautomation/ee-validated-25:latest
+        pull: missing
+
     - name: Gitea Credential Type
       ansible.controller.credential_type:
         injectors:
@@ -131,7 +137,7 @@
           - "Workshop Credential"
           - "Gitea Credential"
           - "Controller Credential"
-        execution_environment: "Validated Network"
+        execution_environment: "EE Validated 25"
         state: "present"
         survey_enabled: true
         survey_spec:
