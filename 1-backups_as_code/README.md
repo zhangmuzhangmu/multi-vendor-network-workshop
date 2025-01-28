@@ -77,16 +77,16 @@ changed: [rtr3]
 changed: [rtr2]
 changed: [rtr4]
 ```
-`The above backup path is defined in the backup.yml playbook`
+The above backup path is defined in the `backup.yml playbook`
 ```
 TASK [Publish the changes] *****************************************************
 changed: [localhost]
 ```
-`The above task will push the backup files from the EE to the Gitea repository`
+The above task will push the `backup files` from the EE to the Gitea repository
 ```
 PLAY [Prepare Branches for Intent and Restore] *********************************
 ```
-`The above play will create/edit two job-templates (intended,restore) in the AAP controller`
+The above play will create/edit two job-templates `(intended,restore)` in the AAP controller
 ```
 TASK [Retrieve a repository from a distant location and make it available to the local EE] ***
 changed: [localhost]
