@@ -170,6 +170,7 @@ username: gitea
 git_password: gitea
 password: 'change'
 ~~~
+### Don't Forget to change the password!
 `password` is the same password assigned to your RHDP student POD for the Ansible Controller
 
 ![startup job template](images/startup_job_template.png)
