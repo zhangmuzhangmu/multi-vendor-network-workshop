@@ -15,9 +15,14 @@ logging_ios:
   monitor:
     severity: warnings
   snmp_trap:
+  - alerts
   - errors
+  - critical
+  - emergencies
+  - warnings
   trap: errors
   userinfo: True
+ 
 
 # Juniper Compliance    
 logging_junos:
