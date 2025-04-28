@@ -1,7 +1,7 @@
 ## Return to Menu
  - [Menu of Exercises](../README.md)
 
-# Exercise-4 Automated Troubleshooting + Using Validated Content
+# Exercise-4 Using Validated Content for Networking
 
 # Summary of steps
 1. Run the Network-Validated-Persist job-template
