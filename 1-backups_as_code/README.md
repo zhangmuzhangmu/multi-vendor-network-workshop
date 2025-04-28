@@ -3,7 +3,7 @@
 
 # Summary of steps
 1. Collect Backup configurations from routers and save them to Gitea branches
-2. Verify Branches in the local GIT and Gitea GUI
+2. Verify Branches in GIT 
 
 
 # Exercise-1 Backups as Code
@@ -19,7 +19,7 @@ To enable multi-vendor router configuration backups to Gitea.
 This demo uses the ansible.scm collection along with the network.backup role from Validated Content Collection called `network.backup`. This collection is used to backup router configurations to git branches in the Gitea repo. 
 
 ### Step 1 - Collect Backup Configurations
-Access your AAP Controller from your RHDP POD and run the 'Network-Backups-Git' job template. The survey will prompt for optionally naming your branch or inserts default branch naming when ignored. For this exercise, when prompted, name your backup branch `initial_config`
+Access your AAP Controller from your RHDP POD and run the 'Network-Backups-Git' job template. The survey will prompt for naming your branch. For this exercise, when prompted, name your backup branch `initial_config`
 
 1. Launch the Network-Backups-Git' job template
 ![JT](../images/backup_jt.png)
