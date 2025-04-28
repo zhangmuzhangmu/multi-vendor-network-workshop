@@ -52,6 +52,7 @@ In the root of the project directory there is an ansible.cfg file. In this file 
 ```
 roles_path = /usr/share/ansible/collections/ansible_collections/network/base/roles/
 ```
+- Please note roles can also be located by using the collection namespace. We will use the second method with network.bgp
 
 3. Launch the `Network-Validated-Persist` job template and review the output.
 
