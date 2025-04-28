@@ -51,7 +51,8 @@ Run the playbook:
 ansible-navigator run example_facts.yml -m stdout
 ~~~
 
-### Step 2 - Run the Network-Compliance-Dashboard fom the Automation Controller
+### Step 2 - Run the Network-Compliance-Dashboard 
+This is a job template accessed from the Automation Controller
 
 ![Network-Dash](../images/network_compliance_dash.png)
 
