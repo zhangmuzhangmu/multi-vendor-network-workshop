@@ -1,18 +1,18 @@
 ---
 - name: Create configuration files from the resource modules
-  hosts: network, localhost
+  hosts: network
   gather_facts: false
   tasks:
     - name: Retrieve a repository from a distant location and make it available to the local EE
       ansible.scm.git_retrieve:
         origin:
-          url: "http://gitea:gitea@ansible-1:3000/gitea/network-demos-repo.git"
+          url: "http://gitea:{{password}}@ansible-1:3000/gitea/network-demos-repo.git"
         parent_directory: /tmp/
         branch:
           name: "master"
           duplicate_detection: no
       register: repository
-      when: inventory_hostname == 'localhost'
+      delegate_to: localhost
 
     - name: Network Resource Manager
       ansible.builtin.include_role:
@@ -45,7 +45,6 @@
           - "static_routes"
         data_store:
           local: "/tmp/network-demos-repo/4-multi_vendor_validated_content_bgp"
-      when: inventory_hostname != 'localhost'
 
     - name: Publish the changes
       ansible.scm.git_publish:
@@ -54,4 +53,4 @@
         user:
           name: "{{ username }}"
           email: "{{ email }}"
-      when: inventory_hostname == 'localhost'
+      delegate_to: localhost
