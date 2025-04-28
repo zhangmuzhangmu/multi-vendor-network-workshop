@@ -72,9 +72,9 @@ Open a tab from your own browser and paste the url from the previous step. You w
 ![Dash](../images/dash1.png)
 
 ### Step 4 - Review the files for the Dashboard
-
+Review from the VSCode file explorer of from the terminal CLI.
 ~~~
- $ cat 2-network_compliance_dashboard/roles/build_report_container/templates/report.j2
+ cat 2-network_compliance_dashboard/roles/build_report_container/templates/report.j2
 ~~~
 
  Note, that the `mark` tag is used to highlight elements that are not in compliance. Notice how the mark is used in the following example.
