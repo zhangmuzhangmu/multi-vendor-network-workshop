@@ -2,7 +2,7 @@
  - [Menu of Exercises](../README.md)
 
 # Summary of steps
-1. Create some configurations for devices  
+1. Create some configurations for devices and review example facts 
 2. Deploy a Podman container with nginx for a dashboard
 3. Use Network facts to create dynamic documentation
 4. Compare desired configurations in a jinja2 html template
@@ -30,12 +30,28 @@ In this exercise you will explore a `jinja2` template that collects compliance f
 For this demo we will also utilize a role to install a podman container with a nginx web service to view our dashboard by accessing the lab pod's public IP Address with tcp port 8088. As an optional bonus this job-template can be launched from a job scheduler; in order to periodically update the dashboard.   
 
 ### Step 1 - Run the Network-Config
-This job-template will run a playbook to configure some router items that fall under the scope of compliance. Please note, without running this playbook first the dashboard will fail!
+1. This job-template will run a playbook to configure some router items that fall under the scope of compliance. Please note, without running this playbook first the dashboard will fail!
 Fyi, to easily find the Network-Config template, use the search field.
 
 ![Network-Config](../images/network_config.png)
 
-### Step 2 - Run the Network-Compliance-Dashboard
+2. Using the terminal from VSCode run the following playbook `example_facts` and review the network facts.
+
+~~~
+cd 2-network_compliance_dashboard/
+~~~
+
+Review the playbook to understand the difference from the base facts and subsets and the networkm resource module facts.
+~~~
+cat examplefacts.yml
+~~~
+
+Run the playbook:
+~~~
+ansible-navigator run example_facts.yml -m stdout
+~~~
+
+### Step 2 - Run the Network-Compliance-Dashboard fom the Automation Controller
 
 ![Network-Dash](../images/network_compliance_dash.png)
 
