@@ -19,9 +19,9 @@
         state: present
       register: new_token
 
-    - name: print token
-      ansible.builtin.debug:
-        msg: "{{ new_token.ansible_facts.controller_token.token}}"
+    #- name: print token
+    #  ansible.builtin.debug:
+    #    msg: "{{ new_token.ansible_facts.controller_token.token}}"
 
 - name: Playbook to configure ansible controller
   hosts: localhost
