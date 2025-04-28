@@ -88,12 +88,12 @@ Review from the VSCode file explorer or from the terminal CLI.
 - Think of this vars/main.yml file as the source of truth for the baseline compliance configurations.
 
 * Please Note these initial variables cause the router to be non-compliant
- ~~~
-desired_ios_version: "17.03.06"
-desired_eos_version: "4.27.1F-cloud"
-desired_junos_version: "22.3R2.11"
-desired_snmp: "student2"
-desired_logging_host: "192.168.0.254"
+~~~
+desired_ios_version: "17.14.01a"
+desired_eos_version: "4.32.0F-cloud"
+desired_junos_version: "24.2R2.18"
+desired_snmp: "student1"
+desired_logging_host: "192.168.0.1"
 ~~~
 
 This is the current contents of the network_report.yml playbook. Please note the two roles 
