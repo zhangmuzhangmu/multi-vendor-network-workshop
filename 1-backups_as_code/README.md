@@ -166,7 +166,7 @@ Truncated
 ### Checkout master branch
 It's important to return to the master branch !!!!!!!
 ~~~
-$ git checkout master
+git checkout master
 ~~~
 
 ## Caution
