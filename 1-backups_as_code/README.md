@@ -126,6 +126,10 @@ example output:
 
 ### Checkout branch in vscode terminal
 Please note, your timestamp will be different for `intitial_config`
+
+~~~
+$ git checkout <your_branch>
+~~~
 ~~~
 [student@ansible-1 network-demos-repo]$ git checkout initial_config-2024-01-29T173838.717897
 Switched to a new branch 'initial_config-2024-01-29T173838.717897'
