@@ -36,7 +36,7 @@ The Ansible validated content for networks `network.base` focuses on abstract pl
 In this section we will use validated content to automate `brownfield` routers and add and change configurations in BGP.
 
 ### Step 1 - Persist
-The resource_manager role uses the `persist action` to get the facts for a given resource and store it as inventory host_vars. 
+The resource_manager role uses the `persist action` to gather the facts for a given resource and store it as inventory host_vars. 
 
 1. Review a job-template named `Network-Validated-Persist`.
 
