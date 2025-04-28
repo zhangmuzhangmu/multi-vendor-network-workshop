@@ -13,6 +13,7 @@
           duplicate_detection: no
       register: repository
       delegate_to: localhost
+      run_once: true
 
     - name: Network Resource Manager
       ansible.builtin.include_role:
@@ -54,3 +55,4 @@
           name: "{{ username }}"
           email: "{{ email }}"
       delegate_to: localhost
+      run_once: true
