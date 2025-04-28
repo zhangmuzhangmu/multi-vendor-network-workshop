@@ -85,7 +85,7 @@ Review from the VSCode file explorer or from the terminal CLI.
          
  The vars/main.yml file includes the `desired_ios_version` and other variables used for the `jinja2` configuration.
 - The file is located here: `network_compliance_dashboard/roles/build_report_container/vars/main.yml` 
-- Think of this vars/main.yml file as the source of truth for the base line compliance configurations.
+- Think of this vars/main.yml file as the source of truth for the baseline compliance configurations.
 
 * Please Note these initial variables cause the router to be non-compliant
  ~~~
