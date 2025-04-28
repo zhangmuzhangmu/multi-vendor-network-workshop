@@ -4,24 +4,18 @@
 # Exercise-4 Automated Troubleshooting + Using Validated Content
 
 # Summary of steps
-1. Run the Network-Troubleshooting job-template and fix rtr2
-2. Run the Network-Validated-Persist job-template
-3. Review the /home/student/scoped_configuration_management/host_vars 
-4. Modify host_vars/rtr1.yml to add the network 192.168.3.3 mask 255.255.255.255
-5. Modify host_vars/rtr2.yml to add the network 192.168.4.4/32 
-6. Commit and Push change to Gitea
-7. Run the Network-Validated-Deploy job-template
-8. Validate changed in output
-9. SSH to rtr1 to add a mistaken configuration
-10. Run the Network-Validated-Detect job-template
-11. Verify Configuration Drift
-12. Run the Network-Validated-Remediate job-template
-13. Verify Changed removed the mistaken network prefix.
-
-
-# Troubleshooting basic OSPF with Ansible
-[Table of Contents](#table-of-contents)
-- [Troubleshooting](#troubleshooting)
+1. Run the Network-Validated-Persist job-template
+2. Review the /home/student/scoped_configuration_management/host_vars 
+3. Modify host_vars/rtr1.yml to add the network 192.168.3.3 mask 255.255.255.255
+4. Modify host_vars/rtr2.yml to add the network 192.168.4.4/32 
+5. Commit and Push change to Gitea
+6. Run the Network-Validated-Deploy job-template
+7. Validate changed in output
+8. SSH to rtr1 to add a mistaken configuration
+9. Run the Network-Validated-Detect job-template
+10. Verify Configuration Drift
+11. Run the Network-Validated-Remediate job-template
+12. Verify Changed removed the mistaken network prefix.
 
 # Scoped Configuration Management with Validated Content (BGP)
 
@@ -37,208 +31,6 @@ Launch `job-templates` that use playbooks developed with `validated content` for
 
 ## Overview
 The Ansible validated content for networks `network.base` focuses on abstract platform-agnostic network automation and enhances the experience of resource module consumption by providing production-ready content. This network base content acts as the core to the other network validated content, such as `network.bgp` and `network.interfaces`.  
-
-## Troubleshooting
-In this section we will use Ansible to troubleshoot a small OSPF issue before we configure BGP using Validated Content.
-
-1. Run the Network-Troubleshooting job-template and evaluate the output.
-rtr4 is connected to rtr2 with OSPF. At this point, rtr4 is unable to ping rtr2's loopback 0 ip address.
-
-#### Example Output
-~~~
-PLAY [Validate the Environment for a New Router] *******************************
-
-TASK [Check Route Table for rtr2] **********************************************
-ok: [rtr4]
-
-TASK [Print Event Info] ********************************************************
-ok: [rtr4] => {
-    "msg": [
-        "192.168.2.2",
-        [
-            "PING 192.168.2.2 (192.168.2.2) 72(100) bytes of data.",
-            "",
-            "--- 192.168.2.2 ping statistics ---",
-            "5 packets transmitted, 0 received, 100% packet loss, time 40ms"
-        ]
-    ]
-}
-
-TASK [Assert the ping can reach the loopback at 192.168.2.2] *******************************
-fatal: [rtr4]: FAILED! => {
-    "assertion": "'100% packet loss' not in arista_ping['stdout'][0]",
-    "changed": false,
-    "evaluated_to": false,
-    "msg": "The ping to 192.168.2.2 failed"
-}
-
-TASK [Check Route Table for rtr4] **********************************************
-ok: [rtr4]
-
-TASK [Print Event Info] ********************************************************
-ok: [rtr4] => {
-    "msg": [
-        "192.168.2.2",
-        [
-            "VRF: default",
-            "Codes: C - connected, S - static, K - kernel, ",
-            "       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,",
-            "       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,",
-            "       N2 - OSPF NSSA external type2, B - Other BGP Routes,",
-            "       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,",
-            "       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,",
-            "       A O - OSPF Summary, NG - Nexthop Group Static Route,",
-            "       V - VXLAN Control Service, M - Martian,",
-            "       DH - DHCP client installed default route,",
-            "       DP - Dynamic Policy Route, L - VRF Leaked,",
-            "       G  - gRIBI, RC - Route Cache Route",
-            "",
-            "Gateway of last resort:",
-            " DH       0.0.0.0/0 [254/0] via 172.18.0.1, Ethernet1"
-        ]
-    ]
-}
-
-TASK [Assert 192.168.2.2 is advertised by OSPF] *********************
-fatal: [rtr4]: FAILED! => {
-    "assertion": "'Gateway of last resort' not in arista_route['stdout'][0]",
-    "changed": false,
-    "evaluated_to": false,
-    "msg": "The 192.168.2.2 route is blackholed to the default gateway!"
-}
-
-TASK [Check Route Config for rtr2] *********************************************
-ok: [rtr4]
-ok: [rtr2]
-
-TASK [Print config] ************************************************************
-ok: [rtr4] => {
-    "msg": [
-        [
-            "interface Tunnel0",
-            "   ip ospf network point-to-point",
-            "   ip ospf area 0.0.0.0",
-            "router ospf 1",
-            "   router-id 192.168.4.4",
-            "   redistribute connected",
-            "   max-lsa 12000"
-        ]
-    ]
-}
-ok: [rtr2] => {
-    "msg": [
-        [
-            "interface Tunnel0",
-            "   ip ospf network point-to-point",
-            "   ip ospf area 0.0.0.0",
-            "router bgp 65001",
-            "   redistribute ospf match external",
-            "router ospf 1",
-            "   router-id 192.168.2.2",
-            "   redistribute bgp",
-            "   max-lsa 12000"
-        ]
-    ]
-}
- 
-~~~
-
-In the above output we can glean that rtr2 needs `redistribute connected` added to the OSPF configuration.
-
-2. SSH to rtr2 and fix OSPF
-~~~
-ssh rtr2
-
-en
-conf t
-router ospf 1
-redistribute connected
-end
-~~~
-
-3. Rerun the Network-Troubleshooting job-template and evaluate the output.
-
-#### Example Output
-~~~
-PLAY [Validate the Environment for a New Router] *******************************
-
-TASK [Check Route Table for rtr2] **********************************************
-ok: [rtr4]
-
-TASK [Print Event Info] ********************************************************
-ok: [rtr4] => {
-    "msg": [
-        "192.168.2.2",
-        [
-            "PING 192.168.2.2 (192.168.2.2) 72(100) bytes of data.",
-            "80 bytes from 192.168.2.2: icmp_seq=1 ttl=64 time=4.07 ms",
-            "80 bytes from 192.168.2.2: icmp_seq=2 ttl=64 time=3.95 ms",
-            "80 bytes from 192.168.2.2: icmp_seq=3 ttl=64 time=3.95 ms",
-            "80 bytes from 192.168.2.2: icmp_seq=4 ttl=64 time=3.95 ms",
-            "80 bytes from 192.168.2.2: icmp_seq=5 ttl=64 time=3.95 ms",
-            "",
-            "--- 192.168.2.2 ping statistics ---",
-            "5 packets transmitted, 5 received, 0% packet loss, time 16ms",
-            "rtt min/avg/max/mdev = 3.954/3.979/4.075/0.073 ms, ipg/ewma 4.029/4.025 ms"
-        ]
-    ]
-}
-
-TASK [Assert the ping can reach the loopback at 192.168.2.2] *******************
-ok: [rtr4] => {
-    "changed": false,
-    "msg": "The ping  to 192.168.2.2 passed"
-}
-
-TASK [Check Route Config for rtr2] *********************************************
-ok: [rtr4]
-ok: [rtr2]
-
-TASK [Print config] ************************************************************
-ok: [rtr2] => {
-    "msg": [
-        [
-            "interface Tunnel0",
-            "   ip ospf network point-to-point",
-            "   ip ospf area 0.0.0.0",
-            "router bgp 65001",
-            "   redistribute ospf match external",
-            "router ospf 1",
-            "   router-id 192.168.2.2",
-            "   redistribute bgp",
-            "   redistribute connected",
-            "   max-lsa 12000"
-        ]
-    ]
-}
-ok: [rtr4] => {
-    "msg": [
-        [
-            "interface Tunnel0",
-            "   ip ospf network point-to-point",
-            "   ip ospf area 0.0.0.0",
-            "router ospf 1",
-            "   router-id 192.168.4.4",
-            "   redistribute connected",
-            "   max-lsa 12000"
-        ]
-    ]
-}
-~~~
-This time we observe a successful ping to rtr2's loop back zero and a proper OSPF configuration.
-
-#### Main points
-1. Examine in the VSCode file explorer or cat from the terminal ~~~
-~~~ 
-4-multi_vendor_validated_content_bgp/troubleshoot.yml
-~~~
-The simple troubleshooting playbook used in this exercise incorporates the following:
-
-- assert: used for state checks by determining that given expressions are true with an optional custom message
-- block: create logical groups of tasks. Blocks also offer ways to handle task errors, similar to exception handling in many programming languages
-- rescue: specify tasks to run when an earlier task in a block fails. 
-- always: run no matter what the task status of the previous block is.
-
 
 ## Validated Content
 In this section we will use validated content to automate `brownfield` routers and add and change configurations in BGP.
@@ -359,7 +151,6 @@ Ensure that the playbook removes the "errored" 192.168.1.3 network prefix mistak
 Congratulations the Validated network.base collection has reconciled your routers with using the `host_vars` as source of truth! 
 
 # Key Takeaways
-* Automated Testing is useful for identifying and resolving issues.
 * Validated Content provides intelligent `roles` with out of the box configurations
 * Brownfield configurations can be gathered and pushed to a Git repo as a source of truth
 * Specialty validated content make adds, changes, drift and rollbacks very easy.
