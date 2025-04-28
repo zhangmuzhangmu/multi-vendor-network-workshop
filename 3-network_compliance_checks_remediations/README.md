@@ -42,6 +42,9 @@ The initial workflow should run the Network-Compliance-Check node but pause at t
 
 #### JSON Output
 Notice in the output, "commands" indicate the configuration changes that need to be sent to the router or removed from the router. The state of replaced can add or remove configuration parameters. Since this is playbook was run in `checkmode` , the before and after `Diff` is identical. Thus, no changes are applied on the remote device.
+
+* Type
+* Playbook check
 ~~~
 {
   "commands": [
