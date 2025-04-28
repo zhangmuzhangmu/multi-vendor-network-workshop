@@ -1,0 +1,18 @@
+---
+ - name: 'Example Gather Network Facts'
+   hosts: rtr1
+   gather_facts: false #This would be the equivalent to show version
+
+   tasks:
+
+    - name: Gather network information
+      cisco.ios.ios_facts:
+        gather_network_resources:
+            - 'all'
+        gather_subset:
+            - 'all'
+
+    - name: Print Network Facts
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts }}"
+           

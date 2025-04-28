@@ -43,7 +43,7 @@ cd 2-network_compliance_dashboard/
 
 Review the playbook to understand the difference from the base facts and subsets and the networkm resource module facts.
 ~~~
-cat examplefacts.yml
+cat example_facts.yml
 ~~~
 
 Run the playbook:
