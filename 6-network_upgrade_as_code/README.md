@@ -351,7 +351,7 @@ rtr1                       : ok=9    changed=0    unreachable=0    failed=0    s
 # Key Takeaways
 * Ansible can scp firmware images to network devices. `netcommon.net_put` 
 * Approval nodes can control when an upgrade will be activated based on change control. 
-* Assertions to validate a functioning pre and post upgrade device
+* Assertions to validate a functioning pre and post upgrade of the device
 
 ## Return to Exercise Menu
  - [Menu of Exercises](../README.md)
