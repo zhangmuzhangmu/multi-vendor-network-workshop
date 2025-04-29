@@ -183,7 +183,7 @@ commands:
   - no network 192.168.1.3
 ~~~
 
-Congratulations the Validated network.base collection has reconciled your routers with using the `host_vars` as source of truth! 
+Congratulations the Validated network.base collection has reconciled your routers with using the `host_vars` as the source of truth! 
 
 # Key Takeaways
 * Validated Content provides intelligent `roles` with out of the box configurations
