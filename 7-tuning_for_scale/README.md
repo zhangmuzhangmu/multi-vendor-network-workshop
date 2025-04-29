@@ -40,6 +40,8 @@ In this step we will set our "Batch" parameters for the following:
 * The max_fail_percentage is 0, but we will not add an error at this time.
 * For the interface descriptions add `Run1`
 
+* Please note, the order you check the serial batch options is the order the survey adds them to the list.
+
 Launch the following job-template:
 ![serial](../images/batch1.png)
 
