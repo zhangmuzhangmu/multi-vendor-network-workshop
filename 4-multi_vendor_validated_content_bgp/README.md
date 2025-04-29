@@ -141,12 +141,38 @@ The rtr1's running config is the before diff in red. The 192.168.1.3 entry is dr
 ![drift](../images/drift.png) 
 
 ### Step 4 - Remediate
-The resource_manager role and other related roles such ad network.bgp.run use the remediation action to overwrite (add or remove) configuration that are not reconciled with the host_vars yaml files. In this demo the host_vars files are our single source of truth (SSOT).
+The resource_manager role and other related roles such ad network.bgp.run use the remediation action to overwrite (add or remove) configuration that are not reconciled with the host_vars yaml files. In this demo the host_vars files are our single source of truth (SSOT). 
 
-1. Launch the `Network-Validated-Remediate` job-template
+1. Add the correct configuration to the rtr1's ipv4 address family in host_vars.
+
+~~~
+bgp_address_family:
+    address_family:
+    -   afi: ipv4
+        neighbors:
+        -   activate: true
+            neighbor_address: 10.200.200.2
+        networks:
+        -   address: 10.100.100.0
+            mask: 255.255.255.0
+        -   address: 10.200.200.0
+            mask: 255.255.255.0
+        -   address: 172.16.0.0
+        -   address: 192.168.1.1
+            mask: 255.255.255.255
+        -   address: 192.168.3.3
+            mask: 255.255.255.255
+        redistribute:
+        -   ospf:
+                process_id: 1
+    as_number: '65000'
+
+2. save and commit th changes to git
+
+3. Launch the `Network-Validated-Remediate` job-template
 Ensure that the playbook removes the "errored" 192.168.1.3 network prefix mistake to rtr1 and "changes" adds the network prefix "192.168.3.3 to rtr1. 
 
-2. Review the changed entry for rtr1 to validate the 192.168.1.3 entry was successfully removed.
+4. Review the changed entry for rtr1 to validate the 192.168.1.3 entry was successfully removed.
 
 
 Congratulations the Validated network.base collection has reconciled your routers with using the `host_vars` as source of truth! 
