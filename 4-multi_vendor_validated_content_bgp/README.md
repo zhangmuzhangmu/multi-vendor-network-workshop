@@ -166,6 +166,7 @@ bgp_address_family:
         -   ospf:
                 process_id: 1
     as_number: '65000'
+~~~
 
 2. save, commit, and push the changes to git
 
