@@ -167,13 +167,20 @@ bgp_address_family:
                 process_id: 1
     as_number: '65000'
 
-2. save and commit th changes to git
+2. save, commit, and push the changes to git
 
 3. Launch the `Network-Validated-Remediate` job-template
 Ensure that the playbook removes the "errored" 192.168.1.3 network prefix mistake to rtr1 and "changes" adds the network prefix "192.168.3.3 to rtr1. 
 
 4. Review the changed entry for rtr1 to validate the 192.168.1.3 entry was successfully removed.
 
+~~~
+commands:
+  - router bgp 65000
+  - address-family ipv4
+  - network 192.168.3.3 mask 255.255.255.255
+  - no network 192.168.1.3
+~~~
 
 Congratulations the Validated network.base collection has reconciled your routers with using the `host_vars` as source of truth! 
 
