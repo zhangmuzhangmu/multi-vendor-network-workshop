@@ -40,6 +40,10 @@ pip install gdown
 ### Step 2 - Download Images
 In this step you need to change directories. Run the the following commands from the folder `6-network_upgrade_as_code/`
 
+~~~
+cd 6-network_upgrade_as_code/
+~~~
+
 1. gdown
 ~~~
 gdown https://drive.google.com/uc?id=1cPPO1mxIZf4weIi497r3ffGC5g0_S58i
