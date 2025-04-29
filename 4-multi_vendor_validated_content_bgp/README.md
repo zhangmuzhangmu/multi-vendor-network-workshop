@@ -143,7 +143,7 @@ The rtr1's running config is the before diff in red. The 192.168.1.3 entry is dr
 ### Step 4 - Remediate
 The resource_manager role and other related roles such ad network.bgp.run use the remediation action to overwrite (add or remove) configuration that are not reconciled with the host_vars yaml files. In this demo the host_vars files are our single source of truth (SSOT). 
 
-1. Add the correct configuration to the rtr1's ipv4 address family in host_vars.
+1. Add the correct configuration to add the network prefix for rtr3's loopback to the rtr1's ipv4 address family in host_vars.
 
 ~~~
 bgp_address_family:
