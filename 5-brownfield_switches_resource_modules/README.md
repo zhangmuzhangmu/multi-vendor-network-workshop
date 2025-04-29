@@ -16,10 +16,7 @@ NXAPI: 443
 [Table of Contents](#table-of-contents)
 - [Step 1 - Run the Job-template network_brownfield_resource_modules](#step-1---run-the-job--template-network-brownfield-resource-modules)
 - [Step 2 - Inspect your new host_vars](#step-2---inspect-your-new-host_vars)
-- [Step 3 - Make a change](#step-3---make-a-change)
-- [Step 4 - Review the Diff](#step-4---review-the-diff)
-- [Step 5 - Run the network_brownfield_deploy Job-template ](#step-5---run-the-network-brownfield_deploy-job-template)
-- [Step 6 - Check Ports ](#step-6---check-ports)
+- [Step 3 - Check Ports ](#step-6---check-ports)
 
 ## Steps
 
@@ -35,62 +32,9 @@ git pull
 At this point you should observe a host_vars/brownfield.yml file in `5-brownfield_switches_resource_modules/`
 ![brownfield](../images/brownfield.png)
 
-### Step 3 - Make a change 
-1. locate Ethernet1/1 add/change the description to `workshop`
-- note, that the N9k is shared publicly, consequently, the current config for E1/1 might look different.
-- Also note we are all changing the same interface, hence it will be changing several times.
-~~~
-interfaces:
--   name: Vlan1
--   enabled: true
-    name: Vlan100
--   enabled: true
-    name: Vlan2500
--   description: change_here
-    name: Ethernet1/1
-~~~
-2.  Complete the git steps for your change. You must save, commit the file in the VSCode IDE and "sync" push to gitea after fixing the file.
-![Save](../images/save_commit.png)
 
-or update from the terminal
-~~~
-git add --all
-git commit -m "deploy"
-git push
-~~~
-### Step 4 - Review the Diff
-Run the Job-template `Network-brownfield-diff` Job template for the diff.yml playbook to identify the difference between the SSOT `host_vars` versus the running configuration on the switch. Note the change you made to E1/1... 
-* Notice the job template is running in `check mode` as to not apply any changes.
-
-- Click into the changed output and json link to see the builtin diff:
-~~~
-{
-  "changed": true,
-  "commands": [
-    "interface Ethernet1/1",
-    "description workshop"
-  ],
-  "before": [
-    {
-      "enabled": true,
-      "name": "Vlan1"
-    },
-    {
-      "description": "cisco profes",
-      "name": "Vlan60"
-    },
-    {
-      "description": "cisco profes",
-      "name": "Vlan61"
-~~~
-truncated
-
-### Step 5 - Run the Network_Brownfield_Deploy Job-template 
-- In this step launch the job template Network_Brownfield_Deploy Job-template
-* This will run the deploy.yml playbook to add the change in `run mode`.
-
-### Step 6 - Check Ports 
-* In this exercise we identify interfaces/l2_interfaces that match specific configurations. This demo uses network resource module facts and selectattr filters.
+### Step 2 - Check Ports 
+* In this exercise we identify interfaces/l2_interfaces that match specific configurations. This demo uses network resource module facts and selectattr filters. The selectattr and map filters can locate itnerface parameters that are not covered in the existing resource modules.
 
 #### Main Points
 Examine the `5-brownfield_switches_resource_modules/checkports.yml playbook
