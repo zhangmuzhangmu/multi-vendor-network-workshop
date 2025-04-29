@@ -131,6 +131,7 @@ At this time the Network-Upgrade-Workflow job is waiting for someone to approve 
 ![approve](../images/approveupgrade.png)
 
 ### Step 6 - Review the Network-Upgrade-Upgrade Job-Template output
+- Your output might be slighly different
 ~~~
 PLAY [Playbook to upgrade .bin to router bootflash] ****************************
 
