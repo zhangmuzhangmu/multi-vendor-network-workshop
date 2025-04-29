@@ -50,7 +50,7 @@
     - name: Retrieve a repository from a distant location and make it available to the local EE
       ansible.scm.git_retrieve:
         origin:
-          url: "http://gitea:{{password}}@ansible-1:3000/gitea/network-demos-repo.git"
+          url: "http://gitea:gitea@ansible-1:3000/gitea/network-demos-repo.git"
         parent_directory: /tmp/
         branch:
           name: "{{ branch_name | default ('ansible-{play_name}') }}-{{ansible_date_time.iso8601_basic_short}}"
@@ -73,7 +73,7 @@
         organization: "Red Hat network organization"
         inventory: "Workshop Inventory"
         project: "Student Project"
-        playbook: "network_backups_git/intended.yml"
+        playbook: "1-backups_as_code/intended.yml"
         credentials:
           - "Workshop Credential"
           - "Gitea Credential"
@@ -132,7 +132,7 @@
         organization: "Red Hat network organization"
         inventory: "Workshop Inventory"
         project: "Student Project"
-        playbook: "network_backups_git/restore.yml"
+        playbook: "1-backups_as_code/restore.yml"
         credentials:
           - "Workshop Credential"
           - "Gitea Credential"
