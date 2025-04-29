@@ -170,7 +170,7 @@ ok: [nxos] => {
 # Key Takeaways
 * Ansible makes it easy to gather and save router configurations as into the host_vars directory as YAML files .
 * Ansible makes it easy to make automated changes to brownfield devices.
-* It's easy to locate configurations on devices by using network_resource_modules with filters such as selecattr and map.
+* It's easy to locate configurations on devices by using network_resource_modules with filters such as selectattr and map.
 
 ## Return to Exercise Menu
  - [Menu of Exercises](../README.md)
