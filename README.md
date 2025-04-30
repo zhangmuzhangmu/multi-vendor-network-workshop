@@ -174,12 +174,13 @@ password: 'change'
 `password` is the same password assigned to your RHDP student POD for the Ansible Controller
 
 ![startup job template](images/startup_job_template.png)
+* Don't forget to save your job-template!
 
 ### Step 6 - Run the startup Job-Template  
 The setup.yml playbook uses extra variables that were provided to the Setup Job-Template. Most likely a failure in the job template indicates a parameter or extra variable missmatch. The playbook typically takes up to 4 minutes to build all of the demos.
 
 ![startup job launch](images/startup_launch.png)
-* Don't forget to save your job-template!
+
 ~~~
 #### Output "truncated"
 
