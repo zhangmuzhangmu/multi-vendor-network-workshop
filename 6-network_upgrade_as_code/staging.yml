@@ -1,5 +1,5 @@
 ---
-- name: Playbook to stage/scp .bin to router bootflash
+- name: Playbook to stage/scp .bin for updated packages to router bootflash
   hosts: rtr1 
   gather_facts: False
   vars:
