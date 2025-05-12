@@ -371,8 +371,10 @@ Remove the following configuration to test the Stig-ios.
 
 ~~~
 ssh rtr1
+~~~
+~~~
 conf t
-no service timestamps log datetime localtime
+no service timestamps 
 ~~~
 
 1. Rerun the Network-Compliance-Workflow template
