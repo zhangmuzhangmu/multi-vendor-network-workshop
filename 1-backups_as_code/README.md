@@ -177,4 +177,4 @@ Do not delete your initial_config branch! We will use this branch again in a lat
 * The role uses remote SCM parameters, if more flexibility is needed than adjust git parameters dirrectly from the ansible.scm collection (we did the latter)
 
 ## Next Exercise
- - [Exercises](../2-network_compliance_dashboard/README.md)
+ - [Exercise 2](../2-network_compliance_dashboard/)
