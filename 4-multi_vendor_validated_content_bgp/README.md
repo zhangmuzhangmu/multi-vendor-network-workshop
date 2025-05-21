@@ -191,7 +191,7 @@ Congratulations the Validated network.base collection has reconciled your router
 * Specialty validated content make adds, changes, drift and rollbacks very easy.
 
 ## Next Exercise
- - [Exercise 5](../5-brownfield_switches_resource_modules)
+ - [Exercise 5](../5-Brownfield Switches Resource Modules)
 
 
 

@@ -173,7 +173,7 @@ ok: [nxos] => {
 * It's easy to locate configurations on devices by using network_resource_modules with filters such as selectattr and map.
 
 ## Next Exercise
- - [Exercise 6](../6-network_upgrade_as_code)
+ - [Exercise 6](../6-Network Upgrade As Code)
 
 
  

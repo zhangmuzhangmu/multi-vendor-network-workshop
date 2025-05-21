@@ -353,5 +353,5 @@ rtr1                       : ok=9    changed=0    unreachable=0    failed=0    s
 * Approval nodes can control when an upgrade will be activated based on change control. 
 * Assertions to validate a functioning pre and post upgrade of the device
 
-## Return to Exercise Menu
- - [Menu of Exercises](../README.md)
+## Next Exercise
+ - [Exercise 7](../7-Tuning For Scale)
