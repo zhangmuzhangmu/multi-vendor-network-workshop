@@ -425,7 +425,7 @@ Congratulations your stig check completed and your devices are compliant!!!! or 
 * Approval Nodes pause a workflow to allow for changes or troubleshooting prior to applying changes to production
 
 ## Next Exercise
- [Exercise_4](../4-Multivendor Validated Content (BGP)/)
+ [Exercise_4](../4-multi_vendor_validated_content_bgp)
 
 
 

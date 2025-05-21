@@ -142,4 +142,4 @@ rtr2                       : ok=0    changed=0    unreachable=0    failed=1    s
 * max_failure_percentage limits the blast radius of errored playbooks
 
 ## Next Exercise
- - [Exercise_8](../8-Config Drift Restore/)
+ - [Exercise_8](../8-config_drift_restore)
