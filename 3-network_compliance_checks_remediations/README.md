@@ -424,8 +424,8 @@ Congratulations your stig check completed and your devices are compliant!!!! or 
 * Run mode applies the changes to remote devices
 * Approval Nodes pause a workflow to allow for changes or troubleshooting prior to applying changes to production
 
-## Return to Exercise Menu
- - [Menu of Exercises](../README.md)
+## Next Exercise
+ - [Exercise 4](../4-multi_vendor_validated_content_bgp)
 
 
 

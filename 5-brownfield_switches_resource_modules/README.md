@@ -172,8 +172,8 @@ ok: [nxos] => {
 * Ansible makes it easy to make automated changes to brownfield devices.
 * It's easy to locate configurations on devices by using network_resource_modules with filters such as selectattr and map.
 
-## Return to Exercise Menu
- - [Menu of Exercises](../README.md)
+## Next Exercise
+ - [Exercise 6](../6-network_upgrade_as_code)
 
 
  

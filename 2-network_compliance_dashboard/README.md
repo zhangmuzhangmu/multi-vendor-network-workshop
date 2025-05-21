@@ -175,6 +175,6 @@ Create a schedule in the AAP controller to run the Network-Compliance-Dashboard 
   Customize the Dash: https://github.com/zjleblanc/zjleblanc.reporting/tree/master/zjleblanc/reporting/roles/cisco_facts
 
 
-## Return to Exercise Menu
- - [Menu of Exercises](../README.md)
+## Next Exercise
+ - [Exercise 3](../3-Network Compliance Checks Remediations)
 

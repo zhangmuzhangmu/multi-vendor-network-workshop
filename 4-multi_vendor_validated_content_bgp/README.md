@@ -190,6 +190,8 @@ Congratulations the Validated network.base collection has reconciled your router
 * Brownfield configurations can be gathered and pushed to a Git repo as a source of truth
 * Specialty validated content make adds, changes, drift and rollbacks very easy.
 
-## Return to Exercise Menu
- - [Menu of Exercises](../README.md)
+## Next Exercise
+ - [Exercise 5](../5-brownfield_switches_resource_modules)
+
+
 

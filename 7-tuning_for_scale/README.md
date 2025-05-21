@@ -141,5 +141,5 @@ rtr2                       : ok=0    changed=0    unreachable=0    failed=1    s
 * serial offers the ability to organize inventory hosts into batches
 * max_failure_percentage limits the blast radius of errored playbooks
 
-## Return to Exercise Menu
- - [Menu of Exercises](../README.md)
+## Next Exercise
+ - [Exercise 8](../8-config_drift_restore)
