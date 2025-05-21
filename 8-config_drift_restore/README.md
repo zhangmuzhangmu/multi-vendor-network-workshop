@@ -69,5 +69,5 @@ If desired, you could also restore to the `final_config` by rerunning this exerc
 * When configuration drift (diff) is detected, then a backup configuration can be pushed back to the device for a configuration overwrite to restore.
 * You can restore to any of your previous backups.
 
-## Next Exercise
- - [Exercise 7](../7-tuning_for_scale)
+## Return to Exercise Menu
+ - [Menu of Exercises](../README.md)

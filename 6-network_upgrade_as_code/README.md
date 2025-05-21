@@ -354,4 +354,4 @@ rtr1                       : ok=9    changed=0    unreachable=0    failed=0    s
 * Assertions to validate a functioning pre and post upgrade of the device
 
 ## Next Exercise
- - [Exercise 7](../7-Tuning For Scale)
+ - [Exercise_7](../7-Tuning For Scale/)
