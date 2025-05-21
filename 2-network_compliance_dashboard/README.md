@@ -41,7 +41,7 @@ Fyi, to easily find the Network-Config template, use the search field.
 cd 2-network_compliance_dashboard/
 ~~~
 
-Review the playbook to understand the difference from the base facts and subsets and the networkm resource module facts.
+Review the playbook to understand the difference from the base facts and subsets and the network resource module facts.
 ~~~
 cat example_facts.yml
 ~~~
