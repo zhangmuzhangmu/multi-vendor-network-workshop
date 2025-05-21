@@ -176,5 +176,5 @@ Do not delete your initial_config branch! We will use this branch again in a lat
 * The network.backup.run validated role backups router configs to Git using branches.
 * The role uses remote SCM parameters, if more flexibility is needed than adjust git parameters dirrectly from the ansible.scm collection (we did the latter)
 
-## Return to Exercise Menu
- - [Menu of Exercises](../README.md)
+## Next Exercise
+ - [Exercises](../2-network_compliance_dashboard/README.md)
