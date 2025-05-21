@@ -176,5 +176,5 @@ Create a schedule in the AAP controller to run the Network-Compliance-Dashboard 
 
 
 ## Next Exercise
- - [Exercise_3](../3-Network Compliance Checks Remediations/)
+ - [Exercise_3](../3-network_compliance_checks_remediations)
 
