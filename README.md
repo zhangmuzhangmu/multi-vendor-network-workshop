@@ -34,7 +34,7 @@ You will be prompted for your name and email address. Afterwards, your browser i
 Note, the password is the same for ssh, VSCode, and the Ansible Controller. Remember to leave this browser tab open incase you need to copy the password again at various exercises throughout the duration of the workshop.
 
 Upon receiving a student workbench, please scroll down directly to the `Exercise 0 Getting Started` steps or click below.
-- [Exercise 0 Getting Started](#exercise-0-getting-started)
+- [Exercise 0 Getting Started](#exercise-0---seting-up-the-gitea-repo-and-vscode)
 
 ## Menu of Exercises
 For the below demos ensure you are always using files from /home/student/network-demos-repo/
