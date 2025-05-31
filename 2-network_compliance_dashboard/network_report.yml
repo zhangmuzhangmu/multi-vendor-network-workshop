@@ -5,6 +5,8 @@
   
   tasks:
     - name: Load read facts role
+      ansible.builtin.include_role:
+        name: "../roles/facts"
 
 - name: Build report with facts
   hosts: ansible-1
